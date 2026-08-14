@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webshell IDS — Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">🛡️ Webshell IDS</a>
+  <nav>
+    <a href="index.html" class="active">Dashboard</a>
+    <a href="deteksi-manual.html">Deteksi Manual</a>
+    <a href="log-deteksi.html">Log Deteksi</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <div class="stats-grid">
+    <div class="stat-card total">
+      <div class="number" id="statTotal">—</div>
+      <div class="label">Total File Dipindai</div>
+    </div>
+    <div class="stat-card">
+      <div class="number" id="statWebshell">—</div>
+      <div class="label">Webshell Terdeteksi</div>
+    </div>
+    <div class="stat-card safe">
+      <div class="number" id="statAman">—</div>
+      <div class="label">File Aman</div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>🕐 Scan Terbaru</h2>
+    <div id="recentList">
+      <p style="color:#999;font-size:0.9rem">Memuat data...</p>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>ℹ️ Tentang Sistem</h2>
+    <p style="line-height:1.8; color:#555; font-size:0.95rem">
+      Sistem ini menggunakan metode <strong>Hybrid Detection</strong>
+      dua lapis:<br><br>
+      <strong>Lapis 1 — Signature-Based Scanner:</strong>
+      Mencocokkan konten file PHP terhadap pola fungsi berbahaya
+      (<code>eval</code>, <code>base64_decode</code>,
+      <code>shell_exec</code>, <code>system</code>,
+      <code>passthru</code>, <code>exec</code>).<br><br>
+      <strong>Lapis 2 — Machine Learning Classifier:</strong>
+      Menganalisis 3 fitur statistik (dangerous function count,
+      file length, Shannon entropy) menggunakan model
+      Decision Tree yang dilatih pada dataset PHP Webshell
+      Hannousse et al. (akurasi 86,40%).
+    </p>
+  </div>
+
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background: #f0f2f5;
+  color: #333;
+}
+
+/* ── Navbar ── */
+.navbar {
+  background: #1a1a2e;
+  padding: 0 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+.navbar .brand {
+  color: #e94560;
+  font-weight: 700;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+.navbar nav a {
+  color: #ccc;
+  text-decoration: none;
+  margin-left: 1.5rem;
+  font-size: 0.95rem;
+  transition: color 0.2s;
+}
+.navbar nav a:hover,
+.navbar nav a.active { color: #e94560; }
+
+/* ── Layout ── */
+.container { max-width: 1000px; margin: 2rem auto; padding: 0 1rem; }
+
+/* ── Cards ── */
+.card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  margin-bottom: 1.5rem;
+}
+.card h2 { font-size: 1.1rem; margin-bottom: 1rem; color: #1a1a2e; }
+
+/* ── Stat cards ── */
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.stat-card {
+  background: #fff;
+  border-radius: 12px;
+  padding: 1.2rem 1.5rem;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+  border-left: 4px solid #e94560;
+}
+.stat-card.safe  { border-left-color: #28a745; }
+.stat-card.total { border-left-color: #007bff; }
+.stat-card .number { font-size: 2rem; font-weight: 700; color: #1a1a2e; }
+.stat-card .label  { font-size: 0.85rem; color: #666; margin-top: 0.2rem; }
+
+/* ── Upload area ── */
+.upload-area {
+  border: 2px dashed #ccc;
+  border-radius: 10px;
+  padding: 2.5rem;
+  text-align: center;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s;
+}
+.upload-area:hover,
+.upload-area.dragover {
+  border-color: #e94560;
+  background: #fff5f7;
+}
+.upload-area input[type="file"] { display: none; }
+.upload-area .icon { font-size: 2.5rem; margin-bottom: 0.5rem; }
+.upload-area p    { color: #666; font-size: 0.9rem; }
+.upload-area .filename {
+  margin-top: 0.8rem;
+  font-weight: 600;
+  color: #1a1a2e;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 600;
+  transition: opacity 0.2s;
+}
+.btn:hover   { opacity: 0.85; }
+.btn-primary { background: #e94560; color: #fff; }
+.btn-primary:disabled { background: #ccc; cursor: not-allowed; }
+
+/* ── Result box ── */
+.result-box {
+  display: none;
+  margin-top: 1.5rem;
+  border-radius: 10px;
+  padding: 1.5rem;
+  border: 2px solid;
+}
+.result-box.webshell {
+  background: #fff5f5;
+  border-color: #e94560;
+}
+.result-box.aman {
+  background: #f5fff8;
+  border-color: #28a745;
+}
+.result-box .verdict {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+.result-box.webshell .verdict { color: #e94560; }
+.result-box.aman      .verdict { color: #28a745; }
+
+/* ── Detail rows ── */
+.detail-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.4rem 0;
+  border-bottom: 1px solid #eee;
+  font-size: 0.9rem;
+}
+.detail-row:last-child { border-bottom: none; }
+.detail-row .key   { color: #666; }
+.detail-row .value { font-weight: 600; }
+
+/* ── Badge ── */
+.badge {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+.badge-danger  { background: #ffe0e5; color: #e94560; }
+.badge-success { background: #e0f5e9; color: #28a745; }
+.badge-info    { background: #e0eeff; color: #007bff; }
+
+/* ── Table ── */
+table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+th {
+  background: #1a1a2e;
+  color: #fff;
+  padding: 0.75rem 1rem;
+  text-align: left;
+}
+td { padding: 0.7rem 1rem; border-bottom: 1px solid #eee; }
+tr:hover td { background: #f9f9f9; }
+
+/* ── Spinner ── */
+.spinner {
+  display: none;
+  text-align: center;
+  padding: 1rem;
+  color: #666;
+}
+
+/* ── Match list ── */
+.matches-list { margin-top: 0.5rem; }
+.match-item {
+  background: #fff0f2;
+  border-left: 3px solid #e94560;
+  padding: 0.4rem 0.8rem;
+  margin-bottom: 0.4rem;
+  border-radius: 0 6px 6px 0;
+  font-size: 0.85rem;
+}

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webshell IDS — Deteksi Manual</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">🛡️ Webshell IDS</a>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="deteksi-manual.html" class="active">Deteksi Manual</a>
+    <a href="log-deteksi.html">Log Deteksi</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>📂 Upload dan Scan File PHP</h2>
+
+    <div class="upload-area" id="uploadArea">
+      <input type="file" id="fileInput" accept=".php">
+      <div class="icon">📄</div>
+      <p>Klik atau seret file <strong>.php</strong> ke sini</p>
+      <div class="filename" id="filenameTxt">
+        Belum ada file dipilih
+      </div>
+    </div>
+
+    <div style="margin-top:1.2rem; text-align:center">
+      <button class="btn btn-primary" id="scanBtn" disabled>
+        🔍 Scan Sekarang
+      </button>
+    </div>
+
+    <div class="spinner" id="spinner">
+      ⏳ Sedang memindai file, harap tunggu...
+    </div>
+
+    <div class="result-box" id="resultBox"></div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

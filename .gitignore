@@ -1,0 +1,28 @@
+node_modules/
+venv/
+__pycache__/
+*.pyc
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/logs/*.log
+.env
+ml-training/models/*.pkl
+ml-training/models/*.onnx
+
+# Dataset mentah - terlalu besar, bisa didownload ulang dari sumber aslinya
+ml-training/dataset/
+
+# LaTeX build artifacts
+*.aux
+*.toc
+*.lof
+*.lot
+*.out
+*.bbl
+*.bcf
+*.blg
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.run.xml
+texput.log

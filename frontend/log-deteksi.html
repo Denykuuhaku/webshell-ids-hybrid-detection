@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Webshell IDS — Log Deteksi</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <a href="index.html" class="brand">🛡️ Webshell IDS</a>
+  <nav>
+    <a href="index.html">Dashboard</a>
+    <a href="deteksi-manual.html">Deteksi Manual</a>
+    <a href="log-deteksi.html" class="active">Log Deteksi</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+    <h2>
+      📋 Riwayat Hasil Deteksi
+      <span class="badge badge-info" id="totalBadge"
+        style="margin-left:0.5rem;font-size:0.85rem"></span>
+    </h2>
+
+    <div style="overflow-x:auto">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:40px">#</th>
+            <th>Nama File</th>
+            <th>Waktu</th>
+            <th>Status</th>
+            <th>Sumber</th>
+            <th>Detail Lapis</th>
+          </tr>
+        </thead>
+        <tbody id="logTableBody">
+          <tr>
+            <td colspan="6"
+              style="text-align:center;color:#999;padding:2rem">
+              Memuat data...
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>
